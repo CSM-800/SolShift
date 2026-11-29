@@ -6,6 +6,8 @@ SolShift ist eine deutschsprachige Windows-11-Tray-App. Sie stellt das System- u
 
 Das ZIP aus den [GitHub Releases](https://github.com/CSM-800/SolShift/releases) vollständig entpacken und `SolShift.exe` aus dem entpackten Ordner starten. SolShift setzt Windows 11 x64 und .NET Framework 4.8.1 voraus, das Windows 11 seit 22H2 mitbringt. Die App läuft ohne Setup oder Administratorrechte. Pro Benutzer ist eine Instanz aktiv.
 
+Die vorhandene Windows-Laufzeit hält das ZIP bei rund 15 KB. Der .NET-10-Vergleichsbuild kam mit gebündelter Desktop-Laufzeit auf rund 51,5 MB. Im Praxistest benötigte die Framework-Variante außerdem weniger Arbeitsspeicher und bot dieselben Funktionen.
+
 ## Bedienung
 
 - Beim ersten Start Breiten- und Längengrad speichern. Dezimalkomma und Dezimalpunkt sind möglich. Bis zum Speichern bleibt das Design unverändert.
@@ -27,4 +29,4 @@ Auf einem Windows-Entwicklungsrechner mit aktuellen Visual Studio Build Tools, d
 ./scripts/Build-Release.ps1
 ```
 
-Das Skript schreibt `artifacts/SolShift-<Version>-net481-win-x64.zip`. Der [Changelog](CHANGELOG.md) beschreibt Änderungen pro Release. Das [Abnahmeprotokoll](ABNAHME.md) hält die Windows-11-Ergebnisse des ursprünglichen Vergleichstests fest.
+Das Skript schreibt `artifacts/SolShift-<Version>-net481-win-x64.zip`. Der [Changelog](CHANGELOG.md) beschreibt Änderungen pro Release.
