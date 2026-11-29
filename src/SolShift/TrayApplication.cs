@@ -34,8 +34,8 @@ namespace SolShift
             using (var stream = typeof(TrayApplication).Assembly.GetManifestResourceStream("SolShift.ico"))
                 icon = new Icon(stream);
             automatic = new ToolStripMenuItem("Automatisch", null, (sender, args) => SetAutomatic());
-            light = new ToolStripMenuItem("Jetzt hell", null, (sender, args) => SetManual(Theme.Light));
-            dark = new ToolStripMenuItem("Jetzt dunkel", null, (sender, args) => SetManual(Theme.Dark));
+            light = new ToolStripMenuItem("Light Mode", null, (sender, args) => SetManual(Theme.Light));
+            dark = new ToolStripMenuItem("Dark Mode", null, (sender, args) => SetManual(Theme.Dark));
             menu.Items.AddRange(new ToolStripItem[]
             {
                 modeStatus, nextStatus, solarStatus, overrideStatus, new ToolStripSeparator(), automatic, light, dark,

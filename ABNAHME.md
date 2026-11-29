@@ -1,6 +1,8 @@
-# Abnahmeprotokoll
+# Abnahmeprotokoll der Vergleichsbuilds
 
 Stand 29. November 2026. Auf dem lokalen Windows-11-Rechner (26H2, Build 26300.9974, x64-Zielarchitektur) wurde kein SDK installiert und kein Build ausgeführt. Die Tabellen unterscheiden die Prüfung im GitHub-Lauf und die praktische Abnahme auf Windows 11.
+
+Dieses Protokoll dokumentiert den Vergleich vor Version 1.0. Die endgültige Ausgabe und ihre Änderungen stehen in den [GitHub Releases](https://github.com/CSM-800/SolShift/releases) und im [Changelog](CHANGELOG.md).
 
 ## Build und automatisierte Prüfungen
 

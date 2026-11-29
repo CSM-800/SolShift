@@ -4,32 +4,27 @@ SolShift ist eine deutschsprachige Windows-11-Tray-App. Sie stellt das System- u
 
 ## Download und Start
 
-Unter [Actions → SolShift Windows Release](https://github.com/CSM-800/SolShift/actions/workflows/windows-release.yml) einen erfolgreichen Lauf öffnen und unten im Abschnitt **Artifacts** eines der ZIPs herunterladen. GitHub verlangt für den Download eine Anmeldung. Wer Schreibzugriff hat, kann über **Run workflow** einen neuen Lauf auf dem Standardbranch starten. Die Zusammenfassung des Laufs zeigt die Größen in Bytes.
-
-| ZIP | Laufzeit |
-| --- | --- |
-| `SolShift-net481-win-x64.zip` | .NET Framework 4.8.1 aus Windows |
-| `SolShift-net10-win-x64-self-contained.zip` | .NET 10 inklusive Desktop-Laufzeit im Programmordner |
-
-Das gewählte ZIP vollständig entpacken und `SolShift.exe` aus dem entpackten Ordner starten. Beide Varianten sind für Windows 11 x64 ab 22H2 vorgesehen und benötigen weder Setup noch Administratorrechte. Beide nutzen dasselbe Profil und erlauben zusammen eine Instanz pro Benutzer.
+Das ZIP aus den [GitHub Releases](https://github.com/CSM-800/SolShift/releases) vollständig entpacken und `SolShift.exe` aus dem entpackten Ordner starten. SolShift setzt Windows 11 x64 und .NET Framework 4.8.1 voraus, das Windows 11 seit 22H2 mitbringt. Die App läuft ohne Setup oder Administratorrechte. Pro Benutzer ist eine Instanz aktiv.
 
 ## Bedienung
 
 - Beim ersten Start Breiten- und Längengrad speichern. Dezimalkomma und Dezimalpunkt sind möglich. Bis zum Speichern bleibt das Design unverändert.
-- Ein Rechtsklick auf das Tray-Symbol zeigt das gesetzte Design und den nächsten Sonnenauf- oder Sonnenuntergang in der lokalen Windows-Zeit. **Jetzt hell** oder **Jetzt dunkel** gilt bis zum angezeigten Ablauf. **Automatisch** beendet die Übersteuerung sofort.
+- Ein Rechtsklick auf das Tray-Symbol zeigt das gesetzte Design und den nächsten Sonnenauf- oder Sonnenuntergang in der lokalen Windows-Zeit. **Light Mode** schaltet vorübergehend auf Hell, **Dark Mode** auf Dunkel. Der Modus gilt bis zum angezeigten Ablauf und übersteht einen Neustart der App. **Automatisch** beendet die Übersteuerung sofort.
 - Die Einstellungen lassen sich auch durch Doppelklick auf das Symbol öffnen. **Mit Windows starten** ist standardmäßig aus. Der Autostart verwendet den Pfad der EXE, in der die Option gespeichert wurde.
 - Das Schließen der Einstellungen lässt SolShift im Tray weiterlaufen. **Beenden** schließt die App.
 
-Die Einstellungen liegen unter `%LOCALAPPDATA%\SolShift\Einstellungen.xml`. Apps mit eigener Design-Einstellung können ihr eigenes Design verwenden.
+Die Einstellungen einschließlich der Koordinaten liegen im Klartext unter `%LOCALAPPDATA%\SolShift\Einstellungen.xml`. Die App liest höchstens 16.384 XML-Zeichen und lehnt DTDs ab. Apps mit eigener Design-Einstellung können ihr eigenes Design verwenden.
 
 ## Berechnung und Build
 
 Die Berechnung verwendet die Zeitgleichung und Sonnendeklination der NOAA sowie den Standardzenit von 90,833°. SolShift sucht die tatsächlichen Übertritte des berechneten Horizonts, verarbeitet die Zeitpunkte in UTC und verwendet die Windows-Zeitzone für Kalendertag und Anzeige. An Tagen ohne Sonnenereignis zeigt das Menü das fehlende Ereignis und den nächsten berechneten Wechsel. [NOAA General Solar Position Calculations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF)
 
-Der manuelle Workflow baut beide x64-Varianten auf einem GitHub-gehosteten Windows-Server-2025-Runner. Für einen lokalen Entwicklungsbuild auf einem separaten Windows-Entwicklungsrechner mit .NET 10 SDK und .NET Framework 4.8.1 kann dasselbe Skript verwendet werden.
+Der [Release-Workflow](https://github.com/CSM-800/SolShift/actions/workflows/windows-release.yml) prüft und baut SolShift mit MSBuild auf einem GitHub-gehosteten Windows-Runner. Ein manueller Lauf stellt das ZIP unter **Artifacts** bereit. Ein Git-Tag passend zur Projektversion, etwa `v1.0`, veröffentlicht das geprüfte ZIP als GitHub Release.
+
+Auf einem Windows-Entwicklungsrechner mit aktuellen Visual Studio Build Tools, dem .NET-Desktop-Build-Workload, dem .NET Framework 4.8.1 Targeting Pack und einer Entwickler-PowerShell führt dasselbe Skript die Prüfungen und den Build aus.
 
 ```powershell
 ./scripts/Build-Release.ps1
 ```
 
-Das Skript prüft zunächst die gemeinsame Logik und schreibt danach beide ZIPs unter `artifacts/`. Die [Abnahmedokumentation](ABNAHME.md) führt die Prüfungen und ihren Status auf.
+Das Skript schreibt `artifacts/SolShift-<Version>-net481-win-x64.zip`. Der [Changelog](CHANGELOG.md) beschreibt Änderungen pro Release. Das [Abnahmeprotokoll](ABNAHME.md) hält die Windows-11-Ergebnisse des ursprünglichen Vergleichstests fest.

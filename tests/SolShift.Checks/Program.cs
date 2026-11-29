@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Xml;
 using SolShift;
 
 internal static class Program
@@ -56,7 +57,8 @@ internal static class Program
         }
 
         var directory = Path.Combine(Path.GetTempPath(), "SolShift-check-" + Guid.NewGuid());
-        var store = new ProfileStore(Path.Combine(directory, "Einstellungen.xml"));
+        var path = Path.Combine(directory, "Einstellungen.xml");
+        var store = new ProfileStore(path);
         try
         {
             Require(store.Load() == null, "Erststart ohne Profil");
@@ -72,13 +74,19 @@ internal static class Program
             var automatic = store.Load();
             Require(automatic.Override == null && automatic.Location.Latitude == 0.0000000000001 &&
                 schedule.EffectiveModeAt(then, automatic.Override) == Theme.Dark, "Sofort wieder automatisch");
+
+            RejectXml(store, path, "<!DOCTYPE SolShift><SolShift latitude=\"0\" longitude=\"0\" />",
+                "DTD wurde angenommen.");
+            RejectXml(store, path, "<SolShift latitude=\"0\" longitude=\"0\" /><!--" + new string(' ', 16 * 1024) + "-->",
+                "Überlange XML-Datei wurde angenommen.");
+            RejectXml(store, path, "<SolShift latitude=\"0\" longitude=\"0\">", "Unvollständige XML-Datei wurde angenommen.");
         }
         finally
         {
             if (Directory.Exists(directory))
                 Directory.Delete(directory, recursive: true);
         }
-        Console.WriteLine("Koordinaten, Sonnenzeiten, Zeitzonen, Polartag/Polarnacht und Übersteuerung geprüft.");
+        Console.WriteLine("Koordinaten, Sonnenzeiten, Zeitzonen, Polartag/Polarnacht, Übersteuerung und Profil-XML geprüft.");
     }
 
     private static DateTimeOffset Utc(int month, int day, int hour) =>
@@ -109,5 +117,13 @@ internal static class Program
     {
         if (!condition)
             throw new InvalidOperationException(check);
+    }
+
+    private static void RejectXml(ProfileStore store, string path, string xml, string check)
+    {
+        File.WriteAllText(path, xml);
+        try { store.Load(); }
+        catch (XmlException) { return; }
+        throw new InvalidOperationException(check);
     }
 }

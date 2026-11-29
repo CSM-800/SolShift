@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.IO;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace SolShift
@@ -26,7 +27,18 @@ namespace SolShift
         public Profile Load()
         {
             XDocument document;
-            try { document = XDocument.Load(path); }
+            try
+            {
+                var settings = new XmlReaderSettings
+                {
+                    DtdProcessing = DtdProcessing.Prohibit,
+                    XmlResolver = null,
+                    MaxCharactersInDocument = 16 * 1024
+                };
+                using (var stream = File.OpenRead(path))
+                using (var reader = XmlReader.Create(stream, settings))
+                    document = XDocument.Load(reader);
+            }
             catch (FileNotFoundException) { return null; }
             catch (DirectoryNotFoundException) { return null; }
 
