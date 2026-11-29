@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+/artifacts/
+/.dotnet/
+/.dotnet-install.ps1
+/.vs/
