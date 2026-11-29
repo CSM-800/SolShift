@@ -15,7 +15,7 @@ Die vorhandene Windows-Laufzeit hält das ZIP bei rund 15 KB. Der .NET-10-Vergle
 - Die Einstellungen lassen sich auch durch Doppelklick auf das Symbol öffnen. **Mit Windows starten** ist standardmäßig aus. Der Autostart verwendet den Pfad der EXE, in der die Option gespeichert wurde.
 - Das Schließen der Einstellungen lässt SolShift im Tray weiterlaufen. **Beenden** schließt die App.
 
-Die Einstellungen einschließlich der Koordinaten liegen im Klartext unter `%LOCALAPPDATA%\SolShift\Einstellungen.xml`. Die App liest höchstens 16.384 XML-Zeichen und lehnt DTDs ab. Apps mit eigener Design-Einstellung können ihr eigenes Design verwenden.
+Die Einstellungen liegen unter `%LOCALAPPDATA%\SolShift\Einstellungen.xml`. SolShift verschlüsselt die Koordinaten mit Windows DPAPI für das aktuelle Benutzerkonto. Beim ersten Start mit Version 1.1 werden bestehende Klartext-Koordinaten automatisch verschlüsselt gespeichert. Bei einem Wechsel des Windows-Kontos oder Rechners kann eine erneute Eingabe nötig sein. Die App liest höchstens 16.384 XML-Zeichen und lehnt DTDs ab. Apps mit eigener Design-Einstellung können ihr eigenes Design verwenden.
 
 ## Berechnung und Build
 
