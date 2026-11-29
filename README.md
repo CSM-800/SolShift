@@ -11,7 +11,7 @@ Die vorhandene Windows-Laufzeit hält das ZIP bei rund 15 KB. Der .NET-10-Vergle
 ## Bedienung
 
 - Beim ersten Start Breiten- und Längengrad speichern. Dezimalkomma und Dezimalpunkt sind möglich. Bis zum Speichern bleibt das Design unverändert.
-- Ein Rechtsklick auf das Tray-Symbol zeigt das gesetzte Design und den nächsten Sonnenauf- oder Sonnenuntergang in der lokalen Windows-Zeit. **Light Mode** schaltet vorübergehend auf Hell, **Dark Mode** auf Dunkel. Der Modus gilt bis zum angezeigten Ablauf und übersteht einen Neustart der App. **Automatisch** beendet die Übersteuerung sofort.
+- Ein Rechtsklick auf das Tray-Symbol zeigt das eingestellte Design und den nächsten Sonnenauf- oder Sonnenuntergang in der lokalen Windows-Zeit. Mit **Light Mode** oder **Dark Mode** kannst du das Design vorübergehend manuell einstellen. Deine Auswahl gilt auch nach einem Neustart der App bis zum angezeigten Zeitpunkt. Mit **Automatisch** übernimmt SolShift sofort wieder die Designwahl.
 - Die Einstellungen lassen sich auch durch Doppelklick auf das Symbol öffnen. **Mit Windows starten** ist standardmäßig aus. Der Autostart verwendet den Pfad der EXE, in der die Option gespeichert wurde.
 - Das Schließen der Einstellungen lässt SolShift im Tray weiterlaufen. **Beenden** schließt die App.
 

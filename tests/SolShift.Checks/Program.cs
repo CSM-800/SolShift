@@ -69,7 +69,7 @@ internal static class Program
             Require(restored.Override.Until == sunrise.At && schedule.EffectiveModeAt(then, restored.Override) == Theme.Light &&
                 !restored.Override.IsActive(sunrise.At) &&
                 schedule.EffectiveModeAt(sunrise.At.AddHours(24), restored.Override) ==
-                    schedule.ModeAt(sunrise.At.AddHours(24)), "Gespeicherte Übersteuerung und Ablauf");
+                    schedule.ModeAt(sunrise.At.AddHours(24)), "Gespeicherte Designwahl und Rückkehr zur Automatik");
             store.Save(new Profile(Location.Parse("0,0000000000001", "13.405")));
             var automatic = store.Load();
             Require(automatic.Override == null && automatic.Location.Latitude == 0.0000000000001 &&
@@ -86,7 +86,7 @@ internal static class Program
             if (Directory.Exists(directory))
                 Directory.Delete(directory, recursive: true);
         }
-        Console.WriteLine("Koordinaten, Sonnenzeiten, Zeitzonen, Polartag/Polarnacht, Übersteuerung und Profil-XML geprüft.");
+        Console.WriteLine("Koordinaten, Sonnenzeiten, Zeitzonen, Polartag/Polarnacht, manuelle Designwahl und Profil-XML geprüft.");
     }
 
     private static DateTimeOffset Utc(int month, int day, int hour) =>

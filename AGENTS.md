@@ -1,6 +1,6 @@
 # Hinweise zur Arbeit an SolShift
 
-- SolShift ist eine C#-WinForms-Tray-App für Windows 11 x64. Die veröffentlichte App zielt ausschließlich auf .NET Framework 4.8.1 (`net481`). Die bestehenden deutschen Menüs verwenden **Light Mode** und **Dark Mode** für die manuelle Übersteuerung.
+- SolShift ist eine C#-WinForms-Tray-App für Windows 11 x64. Die veröffentlichte App zielt ausschließlich auf .NET Framework 4.8.1 (`net481`). Im Tray-Menü lässt sich das Design mit **Light Mode** oder **Dark Mode** vorübergehend manuell einstellen.
 - Die App liegt in `src/SolShift/`. `SolarSchedule.cs` berechnet die Sonnenzeiten und den fälligen Modus offline. `TrayApplication.cs` verwaltet Anzeige und Zeitplanung. `WindowsIntegration.cs` kapselt die benutzerspezifischen Registry-Werte und Windows-Ereignisse.
 - `ProfileStore.cs` liest `%LOCALAPPDATA%\SolShift\Einstellungen.xml`. Erhalte die Kompatibilität mit regulären bestehenden Profilen, das XML-Größenlimit sowie das Verbot von DTDs und externen XML-Ressourcen. Persönliche Standortdaten bleiben im Benutzerprofil.
 - Lege vor jeder Löschung vorhandener Daten dem Nutzer die konkreten Pfade vor und warte auf seine Freigabe. Löschungen sind auf das aktuelle Repository begrenzt.
