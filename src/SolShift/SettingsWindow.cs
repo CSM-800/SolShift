@@ -58,7 +58,7 @@ namespace SolShift
             {
                 try
                 {
-                    save(Location.Parse(latitude.Text, longitude.Text), startup.Checked);
+                    save(SolShift.Location.Parse(latitude.Text, longitude.Text), startup.Checked);
                     Close();
                 }
                 catch (Exception error) when (error is FormatException || TrayApplication.IsStorageError(error))
