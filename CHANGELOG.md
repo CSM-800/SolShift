@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Das ZIP enthält nur noch `SolShift.exe`. Die Konfigurationsdatei `SolShift.exe.config` entfällt. SolShift setzt weiterhin .NET Framework 4.8.1 voraus.
+
 ## 1.2 · 16. Dezember 2026
 
 - SolShift verwendet für die Anwendung und den Infobereich der Windows-Taskleiste ein neues Symbol. Es bleibt im **Light Mode** und im **Dark Mode** gleich.

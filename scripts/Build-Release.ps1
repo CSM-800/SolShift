@@ -26,18 +26,21 @@ try {
 
     $appOutput = Join-Path $staging 'app'
     Build-Project $project $appOutput
-    if (!(Test-Path -LiteralPath (Join-Path $appOutput 'SolShift.exe') -PathType Leaf)) {
+    $exe = Join-Path $appOutput 'SolShift.exe'
+    if (!(Test-Path -LiteralPath $exe -PathType Leaf)) {
         throw 'SolShift.exe fehlt.'
     }
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $name = "SolShift-$version-net481-win-x64.zip"
     $stagedZip = Join-Path $staging $name
-    [IO.Compression.ZipFile]::CreateFromDirectory($appOutput, $stagedZip,
-        [IO.Compression.CompressionLevel]::Optimal, $false)
+    Compress-Archive -LiteralPath $exe -DestinationPath $stagedZip -CompressionLevel Optimal
     $entries = [IO.Compression.ZipFile]::OpenRead($stagedZip)
     try {
-        $sizes = $entries.Entries | Where-Object Name | Measure-Object Length -Sum
+        if ($entries.Entries.Count -ne 1 -or $entries.Entries[0].FullName -cne 'SolShift.exe') {
+            throw 'Das Release-ZIP muss genau eine Datei namens SolShift.exe enthalten.'
+        }
+        $sizes = $entries.Entries | Measure-Object Length -Sum
     }
     finally { $entries.Dispose() }
 
