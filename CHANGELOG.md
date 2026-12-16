@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2 · 16. Dezember 2026
+
+- SolShift verwendet für die Anwendung und den Infobereich der Windows-Taskleiste ein neues Symbol. Es bleibt im **Light Mode** und im **Dark Mode** gleich.
+
 ## 1.1 · 29. November 2026
 
 - SolShift verschlüsselt gespeicherte Koordinaten mit Windows DPAPI für das aktuelle Benutzerkonto.
